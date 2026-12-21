@@ -1,6 +1,4 @@
-version: 1.3
-• Menu : bouton « Vérifier les mises à jour ».
-• Légende : le lien du post est ajouté après le nom du profil.
-• Les médias sont rangés dans l'album « Téléchargeur ».
-• Historique : le raccourci prévient quand un lien a déjà été téléchargé.
-• Menu : « Historique ».
+version: 1.4
+• Threads : nouveau moteur dédié, sans service tiers (photos en taille maximale, vidéos, carrousels).
+• Posts Threads réservés à certaines audiences : connecte-toi à Threads depuis « ⭐ Comptes ».
+• Légende des photos Threads : profil et lien du post.
