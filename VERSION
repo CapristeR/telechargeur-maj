@@ -1,4 +1,5 @@
-version: 1.4
+version: 1.4.1
 • Threads : nouveau moteur dédié, sans service tiers (photos en taille maximale, vidéos, carrousels).
 • Posts Threads réservés à certaines audiences : connecte-toi à Threads depuis « ⭐ Comptes ».
 • Légende des photos Threads : profil et lien du post.
+• Correction : le bouton « Vérifier les mises à jour » ouvrait la liste des sites.
