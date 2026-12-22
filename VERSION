@@ -1,5 +1,5 @@
-version: 1.4.1
-• Threads : nouveau moteur dédié, sans service tiers (photos en taille maximale, vidéos, carrousels).
-• Posts Threads réservés à certaines audiences : connecte-toi à Threads depuis « ⭐ Comptes ».
-• Légende des photos Threads : profil et lien du post.
-• Correction : le bouton « Vérifier les mises à jour » ouvrait la liste des sites.
+version: 1.5
+• Légende des vidéos X : @profil et lien du post enfin écrits (la commande vidéo échouait sans le dire).
+• Nouveau moteur direct, sans service tiers : Reddit, Dailymotion, Streamable, clips Twitch, TED, Flickr, Imgur, Tumblr, 9GAG, Rumble.
+• Vimeo et VK retirés : vidéos protégées (Vimeo), service disparu (VK).
+• « Déjà téléchargé » : liens Threads mieux reconnus, moins de fausses alertes.
