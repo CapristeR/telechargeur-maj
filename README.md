@@ -4,17 +4,17 @@ Ce dépôt ne sert qu'à publier les versions du raccourci iOS « Téléchargeur
 
 | Fichier | Rôle |
 | --- | --- |
-| `Telechargeur.shortcut` | le raccourci signé, dans sa dernière version |
+| `Téléchargeur.shortcut` | le raccourci signé, dans sa dernière version (`Telechargeur.shortcut` en est une copie, pour l'ancien lien) |
 | `VERSION` | le numéro de cette version et ses nouveautés |
 
-Le bouton « 🔄 Vérifier les mises à jour » du raccourci lit `VERSION` : si le numéro diffère de la version installée, il propose d'installer `Telechargeur.shortcut`.
+Le bouton « 🔄 Vérifier les mises à jour » du raccourci lit `VERSION` : s'il est plus récent que la version installée, il propose d'installer `Téléchargeur.shortcut`.
 
 ## Installation manuelle
 
-Sur l'iPhone, ouvrir ce lien dans Safari :
+Sur l'iPhone, ouvrir ce lien dans Safari, puis ouvrir le fichier téléchargé :
 
 ```
-shortcuts://import-shortcut?url=https%3A%2F%2Fraw.githubusercontent.com%2FCapristeR%2Ftelechargeur-maj%2Fmain%2FTelechargeur.shortcut&name=T%C3%A9l%C3%A9chargeur
+https://raw.githubusercontent.com/CapristeR/telechargeur-maj/main/T%C3%A9l%C3%A9chargeur.shortcut
 ```
 
 Applications nécessaires pour les liens X : Scriptable et a-Shell mini.

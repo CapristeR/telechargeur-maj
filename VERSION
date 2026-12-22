@@ -1,4 +1,5 @@
-version: 1.5.1
+version: 1.5.2
+• Vérification des mises à jour : seule une version plus récente que celle installée est proposée.
 • Mise à jour réparée : le raccourci télécharge le fichier et l'ouvre dans Raccourcis (iOS refuse l'import par adresse).
 • Légende des vidéos X : @profil et lien du post enfin écrits (la commande vidéo échouait sans le dire).
 • Nouveau moteur direct, sans service tiers : Reddit, Dailymotion, Streamable, clips Twitch, TED, Flickr, Imgur, Tumblr, 9GAG, Rumble.
