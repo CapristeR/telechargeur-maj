@@ -1,3 +1,2 @@
-version: 1.7
-• Instagram réparé : reels, photos et carrousels, sans service tiers.
-• Réparations des moteurs sans réinstaller : autorisations gardées.
+version: 1.8
+• Les moteurs se mettent à jour tout seuls, sans réinstaller le raccourci.
