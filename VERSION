@@ -1,3 +1,3 @@
-version: 1.11
-• Moins de demandes d'autorisation : plus une par site (sauf TikTok, YouTube, Facebook, Snapchat).
-• Posts Reddit et Pinterest.
+version: 2.0
+• Le raccourci ouvre un site de téléchargement adapté au lien copié.
+• Plus aucun compte, ni Scriptable, ni a-Shell.

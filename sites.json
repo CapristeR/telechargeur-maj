@@ -1,0 +1,247 @@
+{
+ "format": "2",
+ "version": "version: 2.0",
+ "notes": "• Le raccourci ouvre un site de téléchargement adapté au lien copié.\n• Plus aucun compte, ni Scriptable, ni a-Shell.",
+ "noms": "Instagram, TikTok, X, YouTube, Facebook, Threads, Snapchat, Reddit, Pinterest, Twitch (clips), Dailymotion",
+ "reseaux": [
+  {
+   "nom": "Instagram",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:instagram\\.com|instagr\\.am)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "FastDL",
+     "adresse": "https://fastdl.app/en?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "Snapinsta",
+     "adresse": "https://snapinsta.to/fr?q=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "TikTok",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:tiktok\\.com)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "SaveTik",
+     "adresse": "https://savetik.co/fr?q=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "TikDownloader",
+     "adresse": "https://tikdownloader.io/fr?q=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "X",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:x\\.com|twitter\\.com|t\\.co)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "SaveTwitter",
+     "adresse": "https://savetwitter.net/fr?q=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "X2Twitter",
+     "adresse": "https://x2twitter.com/fr?q=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "YouTube",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:youtube\\.com|youtu\\.be)/",
+   "sites": [
+    {
+     "nom": "Loader.to",
+     "adresse": "https://loader.to/",
+     "aide": "Le lien est copié : touche Paste, choisis 1080 dans Format (sinon c'est du MP3), puis Download.",
+     "lien": "0"
+    },
+    {
+     "nom": "Y2Mate",
+     "adresse": "https://en1.y2mate.is/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "TurboScribe",
+     "adresse": "https://turboscribe.ai/fr/downloader/youtube/video",
+     "aide": "Le lien est copié : colle-le dans la page, puis Télécharger.",
+     "lien": "0"
+    }
+   ]
+  },
+  {
+   "nom": "Facebook",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:facebook\\.com|fb\\.watch|fb\\.com)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "FDownloader",
+     "adresse": "https://fdownloader.net/fr?q=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "Threads",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:threads\\.com|threads\\.net)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "SaveThr",
+     "adresse": "https://savethr.com/fr",
+     "aide": "Le lien est copié : colle-le dans la page.",
+     "lien": "0"
+    }
+   ]
+  },
+  {
+   "nom": "Snapchat",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:snapchat\\.com)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "GetInDevice",
+     "adresse": "https://getindevice.com/?url=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "Reddit",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:reddit\\.com|redd\\.it)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "RapidSave",
+     "adresse": "https://rapidsave.com/info?url=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "Pinterest",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:pinterest\\.[a-z.]+|pin\\.it)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "SavePin",
+     "adresse": "https://www.savepin.app/download.php?lang=en&type=redirect&url=",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "Twitch (clips)",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:twitch\\.tv)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "cobalt",
+     "adresse": "https://cobalt.tools/#",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  },
+  {
+   "nom": "Dailymotion",
+   "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:dailymotion\\.com|dai\\.ly)/",
+   "sites": [
+    {
+     "nom": "Social Downloader",
+     "adresse": "https://www.socialdownloader.space/?url=",
+     "aide": "",
+     "lien": "1"
+    },
+    {
+     "nom": "cobalt",
+     "adresse": "https://cobalt.tools/#",
+     "aide": "",
+     "lien": "1"
+    }
+   ]
+  }
+ ],
+ "secours": {
+  "nom": "Lien non reconnu",
+  "sites": [
+   {
+    "nom": "Social Downloader",
+    "adresse": "https://www.socialdownloader.space/?url=",
+    "aide": "",
+    "lien": "1"
+   },
+   {
+    "nom": "cobalt",
+    "adresse": "https://cobalt.tools/#",
+    "aide": "",
+    "lien": "1"
+   }
+  ]
+ }
+}
