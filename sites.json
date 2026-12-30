@@ -9,6 +9,13 @@
    "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:instagram\\.com|instagr\\.am)/",
    "sites": [
     {
+     "nom": "Capridia",
+     "adresse": "https://capridia.com/telecharger?url=",
+     "aide": "",
+     "onglet": "(?im)capridia\\.com/telecharger|^Téléchargement privé · Capridia$",
+     "lien": "1"
+    },
+    {
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
@@ -36,6 +43,13 @@
    "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:tiktok\\.com)/",
    "sites": [
     {
+     "nom": "Capridia",
+     "adresse": "https://capridia.com/telecharger?url=",
+     "aide": "",
+     "onglet": "(?im)capridia\\.com/telecharger|^Téléchargement privé · Capridia$",
+     "lien": "1"
+    },
+    {
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
@@ -62,6 +76,13 @@
    "nom": "X",
    "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:x\\.com|twitter\\.com|t\\.co)/",
    "sites": [
+    {
+     "nom": "Capridia",
+     "adresse": "https://capridia.com/telecharger?url=",
+     "aide": "",
+     "onglet": "(?im)capridia\\.com/telecharger|^Téléchargement privé · Capridia$",
+     "lien": "1"
+    },
     {
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
@@ -136,6 +157,13 @@
    "nom": "Threads",
    "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:threads\\.com|threads\\.net)/",
    "sites": [
+    {
+     "nom": "Capridia",
+     "adresse": "https://capridia.com/telecharger?url=",
+     "aide": "",
+     "onglet": "(?im)capridia\\.com/telecharger|^Téléchargement privé · Capridia$",
+     "lien": "1"
+    },
     {
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
@@ -216,6 +244,13 @@
    "nom": "Twitch (clips)",
    "motif": "(?i)^https?://(?:[a-z0-9-]+\\.)*(?:twitch\\.tv)/",
    "sites": [
+    {
+     "nom": "Capridia",
+     "adresse": "https://capridia.com/telecharger?url=",
+     "aide": "",
+     "onglet": "(?im)capridia\\.com/telecharger|^Téléchargement privé · Capridia$",
+     "lien": "1"
+    },
     {
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
