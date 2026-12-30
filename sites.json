@@ -1,7 +1,7 @@
 {
  "format": "2",
- "version": "version: 2.0",
- "notes": "• Le raccourci ouvre un site de téléchargement adapté au lien copié.\n• Plus aucun compte, ni Scriptable, ni a-Shell.",
+ "version": "version: 2.1",
+ "notes": "• Même lien : retour à l'onglet Safari déjà ouvert.\n• Nouveau lien : l'ancien onglet du site est remplacé.\n• Menu : envoyer un fichier vers Photos.",
  "noms": "Instagram, TikTok, X, YouTube, Facebook, Threads, Snapchat, Reddit, Pinterest, Twitch (clips), Dailymotion",
  "reseaux": [
   {
@@ -12,18 +12,21 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "FastDL",
      "adresse": "https://fastdl.app/en?url=",
      "aide": "",
+     "onglet": "(?im)fastdl\\.app|^Instagram Downloader - Download Instagram Video",
      "lien": "1"
     },
     {
      "nom": "Snapinsta",
      "adresse": "https://snapinsta.to/fr?q=",
      "aide": "",
+     "onglet": "(?im)snapinsta\\.to|- SnapInsta$",
      "lien": "1"
     }
    ]
@@ -36,18 +39,21 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "SaveTik",
      "adresse": "https://savetik.co/fr?q=",
      "aide": "",
+     "onglet": "(?im)savetik\\.co|- SaveTik$",
      "lien": "1"
     },
     {
      "nom": "TikDownloader",
      "adresse": "https://tikdownloader.io/fr?q=",
      "aide": "",
+     "onglet": "(?im)tikdownloader\\.io|^Télécharger des vidéos TikTok HD",
      "lien": "1"
     }
    ]
@@ -60,18 +66,21 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "SaveTwitter",
      "adresse": "https://savetwitter.net/fr?q=",
      "aide": "",
+     "onglet": "(?im)savetwitter\\.net|^Télécharger Vidéo Twitter, Photo, GIF",
      "lien": "1"
     },
     {
      "nom": "X2Twitter",
      "adresse": "https://x2twitter.com/fr?q=",
      "aide": "",
+     "onglet": "(?im)x2twitter\\.com|^Télécharger la vidéo Twitter - Téléchargeur",
      "lien": "1"
     }
    ]
@@ -84,18 +93,21 @@
      "nom": "Loader.to",
      "adresse": "https://loader.to/",
      "aide": "Le lien est copié : touche Paste, choisis 1080 dans Format (sinon c'est du MP3), puis Download.",
+     "onglet": "(?im)- Loader\\.to$|//(?:en\\.)?loader\\.to/",
      "lien": "0"
     },
     {
      "nom": "Y2Mate",
      "adresse": "https://en1.y2mate.is/?url=",
      "aide": "",
+     "onglet": "(?im)y2mate\\.is|^Y2Mate - ",
      "lien": "1"
     },
     {
      "nom": "TurboScribe",
      "adresse": "https://turboscribe.ai/fr/downloader/youtube/video",
      "aide": "Le lien est copié : colle-le dans la page, puis Télécharger.",
+     "onglet": "(?im)turboscribe\\.ai/\\S*downloader|^Téléchargeur de vidéos YouTube gratuit$",
      "lien": "0"
     }
    ]
@@ -108,12 +120,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "FDownloader",
      "adresse": "https://fdownloader.net/fr?q=",
      "aide": "",
+     "onglet": "(?im)fdownloader\\.net|^Télécharger la vidéo Facebook 1080p",
      "lien": "1"
     }
    ]
@@ -126,12 +140,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "SaveThr",
      "adresse": "https://savethr.com/fr",
      "aide": "Le lien est copié : colle-le dans la page.",
+     "onglet": "(?im)savethr\\.com|^Télécharger Vidéo Threads Sans Filigrane",
      "lien": "0"
     }
    ]
@@ -144,12 +160,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "GetInDevice",
      "adresse": "https://getindevice.com/?url=",
      "aide": "",
+     "onglet": "(?im)getindevice\\.com|^GetinDevice\\b",
      "lien": "1"
     }
    ]
@@ -162,12 +180,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "RapidSave",
      "adresse": "https://rapidsave.com/info?url=",
      "aide": "",
+     "onglet": "(?im)rapidsave\\.com|\\| RedditSave$",
      "lien": "1"
     }
    ]
@@ -180,12 +200,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "SavePin",
      "adresse": "https://www.savepin.app/download.php?lang=en&type=redirect&url=",
      "aide": "",
+     "onglet": "(?im)savepin\\.app|- SavePin$",
      "lien": "1"
     }
    ]
@@ -198,12 +220,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "cobalt",
      "adresse": "https://cobalt.tools/#",
      "aide": "",
+     "onglet": "(?im)cobalt\\.tools|^cobalt$",
      "lien": "1"
     }
    ]
@@ -216,12 +240,14 @@
      "nom": "Social Downloader",
      "adresse": "https://www.socialdownloader.space/?url=",
      "aide": "",
+     "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
      "lien": "1"
     },
     {
      "nom": "cobalt",
      "adresse": "https://cobalt.tools/#",
      "aide": "",
+     "onglet": "(?im)cobalt\\.tools|^cobalt$",
      "lien": "1"
     }
    ]
@@ -234,12 +260,14 @@
     "nom": "Social Downloader",
     "adresse": "https://www.socialdownloader.space/?url=",
     "aide": "",
+    "onglet": "(?im)socialdownloader\\.space|^Social Media Video Downloader\\b",
     "lien": "1"
    },
    {
     "nom": "cobalt",
     "adresse": "https://cobalt.tools/#",
     "aide": "",
+    "onglet": "(?im)cobalt\\.tools|^cobalt$",
     "lien": "1"
    }
   ]
