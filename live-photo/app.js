@@ -1,273 +1,211 @@
-import { creerMov, marquerJpeg, creerPvtZip } from './live-photo.js';
-
-const IPS = 30;
-const GRAND_COTE = 1920;       // plus grand côté de la vidéo
-const GRAND_COTE_PHOTO = 2868; // hauteur du plus grand écran d'iPhone
-const FIXE_MIN = 0.5;          // marge avant l'image fixe
+const DUREE = 3;
+const NOM = 'extrait-3s.mp4'; // le raccourci reconnaît ce nom et saute son menu
 
 const $ = id => document.getElementById(id);
-const video = $('video'), cadre = $('cadre'), form = $('form');
+const video = $('video'), cadre = $('cadre'), form = $('form'), film = $('film');
 const nombre = (n, d = 2) => n.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const pair = n => Math.max(2, Math.round(n / 2) * 2);
+const pair = n => Math.max(2, Math.floor(n / 2) * 2);
 const borner = (n, a, b) => Math.min(b, Math.max(a, n));
 
-let fichier, urlVideo, urlZip, occupe = false, minuteur;
+let fichier, mb, piste, debut = 0, urlVideo, urlClip, occupe = false, minuteur, pps = 60, defilementVoulu = -1;
 
-// ---------- réglages ----------
+const duree = () => Math.min(DUREE, video.duration);
+const finMax = () => Math.max(0, video.duration - duree());
 
-const reglages = () => {
-  const choix = new FormData(form);
-  return {
-    debut: +$('debut').value,
-    // Une vidéo plus courte que la durée demandée est prise en entier
-    duree: Math.min(+choix.get('duree'), Math.floor(video.duration * IPS) / IPS),
-    format: choix.get('format'),
-    cadrage: $('cadrage').value / 100,
-    fixe: +$('fixe').value,
-  };
-};
+function instant(s) {
+  const c = Math.round(s * 100);
+  return `${Math.floor(c / 6000)}:${String(Math.floor(c / 100) % 60).padStart(2, '0')},${String(c % 100).padStart(2, '0')}`;
+}
 
-function ratio(format) {
-  if (format === '9:16') return 9 / 16;
-  if (format === 'original') return video.videoWidth / video.videoHeight;
+// ---------- cadrage ----------
+
+const format = () => new FormData(form).get('format');
+function ratio(f) {
+  if (f === '9:16') return 9 / 16;
+  if (f === 'original') return video.videoWidth / video.videoHeight;
   return Math.min(screen.width, screen.height) / Math.max(screen.width, screen.height);
+}
+
+/** Zone gardée, en pixels de la vidéo : on recadre sans jamais redimensionner. */
+function zone() {
+  const l = video.videoWidth, h = video.videoHeight, cible = ratio(format());
+  if (Math.abs(l / h - cible) < 0.005) return null;
+  const width = pair(Math.min(l, h * cible)), height = pair(Math.min(h, l / cible)), c = $('cadrage').value / 100;
+  return { left: Math.round((l - width) * c), top: Math.round((h - height) * c), width, height };
 }
 
 function jauge(e) {
   e.style.setProperty('--p', `${(e.value - e.min) / (e.max - e.min || 1) * 100}%`);
 }
 
-function actualiser() {
-  const r = reglages();
-  $('debut').max = Math.max(0, video.duration - r.duree).toFixed(2);
-  $('fixe').max = (r.duree - 1 / IPS).toFixed(4);
-  const debut = +$('debut').value, fixe = +$('fixe').value;
-  $('debutTexte').textContent = `${nombre(debut)} s à ${nombre(debut + r.duree)} s`;
-  $('fixeTexte').textContent = `à ${nombre(fixe)} s`;
-
-  const cible = ratio(r.format), source = video.videoWidth / video.videoHeight;
-  cadre.style.setProperty('--ratio', cible);
-  cadre.classList.toggle('ecran', r.format === 'ecran');
-  const enLargeur = source > cible;
-  $('champCadrage').hidden = Math.abs(source - cible) < 0.005;
-  video.style.objectPosition = enLargeur ? `${r.cadrage * 100}% 50%` : `50% ${r.cadrage * 100}%`;
-  cadre.style.touchAction = enLargeur ? 'pan-y' : 'none';
-  for (const e of form.querySelectorAll('input[type=range]')) jauge(e);
+function afficher() {
+  const f = format(), z = zone(), c = $('cadrage').value;
+  $('debutTexte').textContent = `${instant(debut)} à ${instant(debut + duree())}`;
+  cadre.style.setProperty('--ratio', ratio(f));
+  cadre.classList.toggle('ecran', f === 'ecran');
+  cadre.style.touchAction = z && z.height === pair(video.videoHeight) ? 'pan-y' : z ? 'none' : 'auto';
+  $('champCadrage').hidden = !z;
+  video.style.objectPosition = `${c}% ${c}%`;
+  jauge($('debut'));
+  jauge($('cadrage'));
 }
 
-// ---------- aperçu ----------
+// ---------- début de l'extrait ----------
 
+function placer(t, origine) {
+  debut = borner(t, 0, finMax());
+  if (origine !== 'curseur') $('debut').value = debut;
+  if (origine !== 'film') film.scrollLeft = defilementVoulu = debut * pps;
+  afficher();
+  $('resultat').hidden = true;
+  video.pause();
+  video.currentTime = debut;
+  clearTimeout(minuteur);
+  minuteur = setTimeout(lire, 600);
+}
 function lire() {
-  video.currentTime = reglages().debut;
+  if (occupe) return;
+  video.currentTime = debut;
   video.play().catch(() => {});
 }
-function montrer(t) {
-  video.pause();
-  video.currentTime = t;
-  clearTimeout(minuteur);
-  minuteur = setTimeout(() => { if (!occupe) lire(); }, 900);
-}
-function boucle() {
-  if (!video.paused && !occupe) {
-    const { debut, duree } = reglages();
-    if (video.currentTime >= debut + duree || video.currentTime < debut - 0.2) video.currentTime = debut;
-  }
+(function boucle() {
+  if (!video.paused && !occupe && video.currentTime >= debut + duree() - 0.02) video.currentTime = debut;
   requestAnimationFrame(boucle);
+})();
+video.addEventListener('ended', () => lire());
+
+$('debut').addEventListener('input', e => placer(+e.target.value, 'curseur'));
+film.addEventListener('scroll', () => {
+  // Un défilement demandé par le code ne doit pas modifier le début
+  if (Math.abs(film.scrollLeft - defilementVoulu) < 1.5) return;
+  defilementVoulu = -1;
+  placer(film.scrollLeft / pps, 'film');
+});
+form.addEventListener('click', e => { if (e.target.dataset.pas) placer(debut + +e.target.dataset.pas); });
+
+// ---------- film : une vue par seconde, chargée quand elle devient visible ----------
+
+let puits, file = [], enCours = false;
+const oeil = new IntersectionObserver(entrees => {
+  for (const { target, isIntersecting } of entrees) {
+    if (isIntersecting) file.push(target);
+    else file = file.filter(v => v !== target);
+  }
+  dessiner();
+}, { root: film, rootMargin: '0px 120px' });
+
+async function dessiner() {
+  if (enCours || !puits) return;
+  enCours = true;
+  while (file.length && !occupe) {
+    const vue = file.shift(), source = puits;
+    try {
+      const r = await source.getCanvas(+vue.dataset.t);
+      if (r && source === puits) { vue.getContext('2d').drawImage(r.canvas, 0, 0); oeil.unobserve(vue); }
+    } catch { break; }
+  }
+  enCours = false;
 }
-requestAnimationFrame(boucle);
+
+function deroulerFilm() {
+  pps = Math.min(60, film.clientWidth * 0.6 / DUREE);
+  const bande = film.parentElement;
+  bande.style.setProperty('--pps', `${pps}px`);
+  bande.style.setProperty('--fenetre', `${duree() * pps}px`);
+  $('vues').style.width = `${video.duration * pps}px`;
+  oeil.disconnect();
+  file = [];
+  $('vues').replaceChildren(...Array.from({ length: Math.ceil(video.duration) }, (_, t) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 120;
+    c.dataset.t = t;
+    return c;
+  }));
+  for (const c of $('vues').children) oeil.observe(c);
+}
+addEventListener('resize', () => { if (!form.hidden) { deroulerFilm(); placer(debut); } });
+
+// ---------- choix de la vidéo ----------
 
 const maintenant = new Date();
 $('jour').textContent = maintenant.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 $('heure').textContent = maintenant.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-cadre.classList.add('ecran');
-cadre.style.setProperty('--ratio', ratio('ecran'));
 
 $('fichier').addEventListener('change', async e => {
-  if (!e.target.files[0] || occupe) return;
-  fichier = e.target.files[0];
+  const choisi = e.target.files[0];
+  e.target.value = '';
+  if (!choisi || occupe) return;
+  fichier = choisi;
   $('erreur').hidden = $('resultat').hidden = true;
   if (urlVideo) URL.revokeObjectURL(urlVideo);
-  urlVideo = URL.createObjectURL(fichier);
-  video.src = urlVideo;
+  video.src = urlVideo = URL.createObjectURL(fichier);
+  puits = null;
   try {
-    await new Promise((ok, ko) => { video.onloadeddata = ok; video.onerror = () => ko(); video.load(); });
-    if (!(video.duration >= 0.7)) throw 0;
-  } catch {
-    return erreur('Cette vidéo est illisible ici, ou dure moins de 0,7 seconde.');
+    await new Promise((ok, ko) => { video.onloadeddata = ok; video.onerror = ko; video.load(); });
+    mb = await import('./lib/mediabunny.min.mjs');
+    piste = await new mb.Input({ source: new mb.BlobSource(fichier), formats: mb.ALL_FORMATS }).getPrimaryVideoTrack();
+    if (!piste || !await piste.canDecode()) throw new Error('codec non pris en charge');
+  } catch (err) {
+    console.error(err);
+    form.hidden = true;
+    return erreur('Cette vidéo ne peut pas être lue ici.');
   }
+  puits = new mb.CanvasSink(piste, { width: 120, height: 120, fit: 'cover', poolSize: 1 });
   video.hidden = form.hidden = false;
-  $('intro').hidden = true;
+  $('intro').textContent = `Vidéo reçue : ${video.videoWidth} × ${video.videoHeight}`;
   cadre.classList.remove('vide');
-  $('debut').max = video.duration;
-  $('debut').value = 0;
+  $('debut').max = finMax();
   $('cadrage').value = 50;
-  actualiser();
-  $('fixe').value = reglages().duree / 2;
-  actualiser();
-  lire();
-  e.target.value = '';
+  deroulerFilm();
+  placer(0);
 });
 
 form.addEventListener('input', e => {
-  if (e.target.name === 'duree') { actualiser(); $('fixe').value = reglages().duree / 2; }
-  actualiser();
+  if (e.target.id === 'debut') return;
   $('resultat').hidden = true;
-  const r = reglages();
-  if (e.target.id === 'debut') montrer(r.debut);
-  else if (e.target.id === 'fixe') montrer(r.debut + r.fixe);
-  else if (e.target.name === 'duree') lire();
-});
-form.addEventListener('click', e => {
-  const pas = e.target.dataset.pas;
-  if (!pas) return;
-  $('debut').value = +$('debut').value + +pas;
-  $('debut').dispatchEvent(new Event('input', { bubbles: true }));
+  afficher();
 });
 
 let prise;
 cadre.addEventListener('pointerdown', e => {
-  if (form.hidden || occupe || $('champCadrage').hidden) return;
+  if (form.hidden || occupe || !zone()) return;
   prise = { x: e.clientX, y: e.clientY, v: +$('cadrage').value };
   cadre.setPointerCapture(e.pointerId);
 });
 cadre.addEventListener('pointermove', e => {
   if (!prise) return;
   const l = cadre.clientWidth, h = cadre.clientHeight, source = video.videoWidth / video.videoHeight;
-  const surplusX = h * source - l, surplusY = l / source - h;
-  const delta = surplusX > surplusY ? (e.clientX - prise.x) / surplusX : (e.clientY - prise.y) / surplusY;
+  const enLargeur = source > l / h;
+  const delta = enLargeur ? (e.clientX - prise.x) / (h * source - l) : (e.clientY - prise.y) / (l / source - h);
   $('cadrage').value = borner(prise.v - delta * 100, 0, 100);
   $('cadrage').dispatchEvent(new Event('input', { bubbles: true }));
 });
 for (const n of ['pointerup', 'pointercancel']) cadre.addEventListener(n, () => { prise = null; });
 
-// ---------- lecture des images ----------
+// ---------- extrait ----------
 
-/** Donne, pour chaque instant demandé, une source que l'on peut dessiner sur un canvas. */
-async function* imagesAux(instants) {
-  let puits, premier = 0;
-  try {
-    const mb = await import('./lib/mediabunny.min.mjs');
-    const entree = new mb.Input({ source: new mb.BlobSource(fichier), formats: mb.ALL_FORMATS });
-    const piste = await entree.getPrimaryVideoTrack();
-    if (piste && await piste.canDecode()) {
-      premier = await piste.getFirstTimestamp();
-      puits = new mb.CanvasSink(piste, { poolSize: 1 });
-    }
-  } catch (e) { console.warn('mediabunny', e); }
+async function couper(avance) {
+  const crop = zone();
+  const width = crop?.width ?? video.videoWidth, height = crop?.height ?? video.videoHeight;
+  const quality = mb.QUALITY_VERY_HIGH;
+  const codec = await mb.getFirstEncodableVideoCodec(['hevc', 'avc', 'vp9'], { width, height, quality });
+  if (!codec) throw new Error('ce navigateur ne sait pas encoder cette vidéo. Ouvre la page dans Safari sur un iPhone à jour');
 
-  if (puits) {
-    for await (const r of puits.canvasesAtTimestamps(instants.map(t => Math.max(t, premier)))) {
-      if (!r) throw new Error('image manquante dans la vidéo');
-      yield r.canvas;
-    }
-    return;
-  }
-  // Repli : on déplace le lecteur image par image
-  video.pause();
-  for (const t of instants) {
-    if (Math.abs(video.currentTime - t) > 1e-4) {
-      const pret = new Promise(ok => {
-        video.addEventListener('seeked', () => {
-          const fin = setTimeout(ok, 80);
-          video.requestVideoFrameCallback?.(() => { clearTimeout(fin); ok(); });
-        }, { once: true });
-      });
-      video.currentTime = t;
-      await pret;
-    }
-    yield video;
-  }
-}
-
-// ---------- encodage ----------
-
-async function configuration(largeur, hauteur, latencyMode) {
-  if (!('VideoEncoder' in window)) return null;
-  for (const codec of ['hvc1.1.6.L123.B0', 'hvc1.1.6.L120.B0', 'hev1.1.6.L123.B0']) {
-    const c = { codec, width: largeur, height: hauteur, bitrate: 12e6, framerate: IPS, latencyMode, hevc: { format: 'hevc' } };
-    try { if ((await VideoEncoder.isConfigSupported(c)).supported) return c; } catch { /* codec inconnu */ }
-  }
-  return null;
-}
-
-const COULEURS = [
-  { bt709: 1, bt470bg: 5, smpte170m: 6 },
-  { bt709: 1, smpte170m: 1, 'iec61966-2-1': 13 },
-  { bt709: 1, bt470bg: 6, smpte170m: 6 },
-];
-
-async function encoder(r, avance, latencyMode) {
-  const sl = video.videoWidth, sh = video.videoHeight, cible = ratio(r.format);
-  const cl = Math.min(sl, sh * cible), ch = cl / cible;
-  const enLargeur = sl / sh > cible;
-  const cx = enLargeur ? (sl - cl) * r.cadrage : (sl - cl) / 2;
-  const cy = enLargeur ? (sh - ch) / 2 : (sh - ch) * r.cadrage;
-  // L'original n'est jamais agrandi ; les fonds d'écran sont toujours en 1920 de haut
-  const grand = r.format === 'original' ? Math.min(GRAND_COTE, Math.max(cl, ch)) : GRAND_COTE;
-  const largeur = pair(cible < 1 ? grand * cible : grand), hauteur = pair(cible < 1 ? grand : grand / cible);
-
-  const config = await configuration(largeur, hauteur, latencyMode);
-  if (!config) throw new Error('ce navigateur ne sait pas créer de vidéo HEVC. Ouvre la page dans Safari sur un iPhone à jour');
-
-  const total = Math.round(r.duree * IPS);
-  const imageCle = borner(Math.round(r.fixe * IPS), Math.ceil(FIXE_MIN * IPS), total - 1);
-  const toile = (l, h) => {
-    const c = document.createElement('canvas');
-    c.width = l; c.height = h;
-    const x = c.getContext('2d', { alpha: false });
-    x.imageSmoothingQuality = 'high';
-    return [c, x];
-  };
-  const [canvas, ctx] = toile(largeur, hauteur);
-
-  const images = [];
-  let hvcC, couleur, panne;
-  const enc = new VideoEncoder({
-    output(bloc, meta) {
-      const data = new Uint8Array(bloc.byteLength);
-      bloc.copyTo(data);
-      images.push({ data, cle: bloc.type === 'key', t: bloc.timestamp });
-      const d = meta?.decoderConfig;
-      if (d?.description) {
-        const s = d.description;
-        hvcC = ArrayBuffer.isView(s) ? new Uint8Array(s.buffer, s.byteOffset, s.byteLength).slice() : new Uint8Array(s).slice();
-        const e = d.colorSpace ?? {};
-        couleur = [e.primaries, e.transfer, e.matrix].map((v, i) => COULEURS[i][v] ?? 1);
-      }
-    },
-    error(e) { panne = e; },
+  const output = new mb.Output({ format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new mb.BufferTarget() });
+  const conversion = await mb.Conversion.init({
+    input: new mb.Input({ source: new mb.BlobSource(fichier), formats: mb.ALL_FORMATS }),
+    output,
+    trim: { start: debut, end: debut + duree() },
+    copy: false, // une copie directe ne commencerait pas exactement à l'image choisie
+    // Ni largeur ni fréquence : la vidéo garde celles d'origine
+    video: (_, n) => n === 1 ? { codec, quality, allowTransformationMetadata: false, ...(crop && { crop }) } : { discard: true },
+    showWarnings: false,
   });
-
-  let photo;
-  try {
-    enc.configure(config);
-    // On vise le milieu de chaque image pour ne pas tomber sur la précédente à cause d'un arrondi
-    const instants = Array.from({ length: total }, (_, i) => Math.min(r.debut + (i + 0.5) / IPS, video.duration - 0.001));
-    let i = 0;
-    for await (const source of imagesAux(instants)) {
-      if (panne) throw panne;
-      ctx.drawImage(source, cx, cy, cl, ch, 0, 0, largeur, hauteur);
-      if (i === imageCle) {
-        const f = Math.max(1, Math.min(GRAND_COTE_PHOTO, Math.max(cl, ch)) / Math.max(largeur, hauteur));
-        const [grande, gx] = toile(pair(largeur * f), pair(hauteur * f));
-        gx.drawImage(source, cx, cy, cl, ch, 0, 0, grande.width, grande.height);
-        photo = await new Promise(ok => grande.toBlob(ok, 'image/jpeg', 0.95));
-      }
-      const image = new VideoFrame(canvas, { timestamp: Math.round(i * 1e6 / IPS), duration: Math.round(1e6 / IPS) });
-      enc.encode(image, { keyFrame: i % IPS === 0 });
-      image.close();
-      i++;
-      avance(i / total);
-      while (enc.encodeQueueSize > 4 && !panne) await new Promise(ok => setTimeout(ok, 5));
-    }
-    await enc.flush();
-    if (panne) throw panne;
-  } finally {
-    if (enc.state !== 'closed') enc.close();
-  }
-  if (!hvcC || !photo) throw new Error('l’encodeur n’a pas donné de vidéo complète');
-  const enOrdre = images.length === total && images.every((im, k) => !k || im.t > images[k - 1].t);
-  return { images, hvcC, couleur, largeur, hauteur, imageCle, photo, enOrdre };
+  if (!conversion.isValid || !conversion.utilizedTracks.some(p => p.type === 'video')) throw new Error('cette vidéo ne peut pas être découpée ici');
+  conversion.onProgress = avance;
+  await conversion.execute();
+  const muet = conversion.discardedTracks.some(d => d.track.type === 'audio');
+  return { clip: new File([output.target.buffer], NOM, { type: 'video/mp4' }), width, height, muet };
 }
 
 form.addEventListener('submit', async e => {
@@ -277,38 +215,25 @@ form.addEventListener('submit', async e => {
   clearTimeout(minuteur);
   video.pause();
   form.inert = true;
-  $('creer').hidden = true;
-  $('erreur').hidden = $('resultat').hidden = true;
+  $('creer').hidden = $('erreur').hidden = $('resultat').hidden = true;
   $('travail').hidden = false;
   $('travail').scrollIntoView({ block: 'center' });
   const avance = v => {
     $('progres').value = v;
-    $('etape').textContent = `Création de la Live Photo : ${Math.round(v * 100)} %`;
+    $('etape').textContent = `Création de l’extrait : ${Math.round(v * 100)} %`;
   };
   avance(0);
   try {
-    const r = reglages();
-    // iOS veut toutes les images dans l'ordre : second essai en temps réel si l'encodeur les réordonne
-    let v = await encoder(r, avance, 'quality');
-    if (!v.enOrdre) v = await encoder(r, avance, 'realtime');
-    if (!v.enOrdre) throw new Error('l’encodeur a sauté ou déplacé des images');
-
-    const date = new Date(), uuid = crypto.randomUUID().toUpperCase();
-    const nom = `IMG_${String(Math.floor(Math.random() * 1e4)).padStart(4, '0')}`;
-    const mov = creerMov({ ...v, ips: IPS, uuid, date });
-    const jpeg = marquerJpeg(new Uint8Array(await v.photo.arrayBuffer()), uuid, date);
-    const zip = new File([creerPvtZip({ nom, jpeg, mov, date })], `${nom}.pvt.zip`, { type: 'application/zip' });
-
-    if (urlZip) URL.revokeObjectURL(urlZip);
-    urlZip = URL.createObjectURL(zip);
-    $('telecharger').href = urlZip;
-    $('telecharger').download = zip.name;
-    $('partager').hidden = !navigator.canShare?.({ files: [zip] });
-    $('partager').onclick = () => navigator.share({ files: [zip] }).catch(() => {});
-    $('resume').textContent = `${nombre(v.images.length / IPS, 1)} s, ${v.largeur} × ${v.hauteur}, ${nombre(zip.size / 1e6, 1)} Mo`;
+    const { clip, width, height, muet } = await couper(avance);
+    if (urlClip) URL.revokeObjectURL(urlClip);
+    $('telecharger').href = urlClip = URL.createObjectURL(clip);
+    $('telecharger').download = NOM;
+    $('partager').hidden = !navigator.canShare?.({ files: [clip] });
+    $('partager').onclick = () => navigator.share({ files: [clip] }).catch(() => {});
+    $('resume').textContent = `${nombre(duree(), 1)} s, ${width} × ${height}, ${nombre(clip.size / 1e6, 1)} Mo${muet ? ', sans le son' : ''}`;
     $('resultat').hidden = false;
     $('resultat').focus({ preventScroll: true });
-    $('resultat').scrollIntoView({ block: 'start' });
+    $('resultat').scrollIntoView({ block: 'end' });
   } catch (err) {
     console.error(err);
     erreur(`La création a échoué : ${err?.message || err}.`);
@@ -318,6 +243,7 @@ form.addEventListener('submit', async e => {
     $('creer').hidden = false;
     $('travail').hidden = true;
     lire();
+    dessiner();
   }
 });
 

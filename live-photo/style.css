@@ -23,7 +23,7 @@ p { margin: 0 0 12px; color: var(--doux); }
 .scene { display: grid; place-items: center; height: min(58svh, 620px); position: relative; }
 .cadre {
   position: relative; overflow: hidden; background: #000; border-radius: 28px;
-  aspect-ratio: var(--ratio, 0.4614); height: min(100%, calc((100vw - 32px) / var(--ratio, 0.4614)));
+  aspect-ratio: var(--ratio, 0.75); height: min(100%, calc((100vw - 32px) / var(--ratio, 0.75)));
   box-shadow: 0 0 0 2px #3a3d44;
 }
 video { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-select: none; }
@@ -35,10 +35,9 @@ video { width: 100%; height: 100%; object-fit: cover; display: block; user-selec
 .cadre:not(.ecran) .horloge { display: none; }
 .choisir {
   position: absolute; inset: 0; display: none; align-content: center; justify-items: center; gap: 6px;
-  padding: 90px 16px 0; text-align: center; color: #101113; background: var(--live); cursor: pointer;
+  padding: 16px; text-align: center; color: #101113; background: var(--live); cursor: pointer;
 }
 .vide .choisir { display: grid; }
-.vide .horloge { color: #101113; text-shadow: none; }
 .choisir svg { width: 84px; margin-bottom: 8px; fill: none; stroke: currentColor; stroke-width: 3; }
 .choisir circle:first-child { fill: currentColor; }
 .points { stroke-dasharray: .1 5.34; stroke-linecap: round; }
@@ -71,6 +70,20 @@ legend { margin-bottom: 8px; }
 }
 .second { background: var(--champ); color: var(--encre); margin-top: 10px; }
 .autre { justify-self: center; padding: 10px 16px; color: var(--doux); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Film : la fenêtre jaune est fixe, le film glisse dessous */
+.bande { position: relative; margin-top: 4px; }
+.film { overflow-x: auto; overflow-y: hidden; border-radius: 12px; background: var(--champ); scrollbar-width: none; padding: 5px 0; }
+.film::-webkit-scrollbar { display: none; }
+.film:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.vues { display: flex; overflow: hidden; box-sizing: content-box; padding-inline: calc((100% - var(--fenetre)) / 2); height: 60px; }
+.vues canvas { flex: none; width: var(--pps); height: 60px; object-fit: cover; }
+.fenetre {
+  position: absolute; inset-block: 0; left: calc(50% - var(--fenetre) / 2); width: var(--fenetre); pointer-events: none;
+  border: 5px solid var(--live); border-inline-width: 4px; border-radius: 10px; box-shadow: 0 0 0 100vw #1011138c;
+}
+.bande { overflow: hidden; border-radius: 12px; }
+.champ .bande + .aide { margin: 8px 0 12px; }
 
 /* Curseurs : --p (0 à 100 %) est tenu à jour par app.js */
 input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }

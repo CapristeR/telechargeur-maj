@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vidéo en Live Photo</title>
+<title>Extrait de 3 secondes</title>
 <meta name="theme-color" content="#101113">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <main>
   <section class="scene" aria-label="Aperçu">
     <div id="cadre" class="cadre vide">
-      <video id="video" muted playsinline loop hidden></video>
+      <video id="video" muted playsinline hidden></video>
       <div class="horloge" aria-hidden="true"><span id="jour"></span><b id="heure"></b></div>
       <label class="choisir" for="fichier">
         <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="7"/><circle cx="32" cy="32" r="16"/><circle class="points" cx="32" cy="32" r="26"/></svg>
@@ -24,33 +24,31 @@
   </section>
 
   <section class="reglages">
-    <h1>Vidéo en Live Photo</h1>
-    <p id="intro">Choisis l’extrait, cadre-le à ton écran, puis enregistre-le dans Photos.</p>
+    <h1 id="titre">Extrait de 3 secondes</h1>
+    <p id="intro">Choisis où commence l’extrait, puis envoie-le au raccourci Vid to LivePhoto.</p>
 
     <form id="form" hidden>
       <div class="champ">
         <label for="debut">Début de l’extrait</label><output id="debutTexte" for="debut"></output>
-        <input id="debut" type="range" min="0" step="0.01" value="0">
+        <input id="debut" type="range" min="0" step="any" value="0">
+        <div class="bande">
+          <div id="film" class="film" tabindex="0" role="group" aria-label="Réglage fin : fais glisser le film sous le cadre"><div id="vues" class="vues"></div></div>
+          <div class="fenetre" aria-hidden="true"></div>
+        </div>
+        <p class="aide">Le cadre jaune montre l’extrait. Fais glisser le film dessous pour l’ajuster.</p>
         <div class="pas">
           <button type="button" data-pas="-1">−1 s</button>
-          <button type="button" data-pas="-0.0334">−1 image</button>
-          <button type="button" data-pas="0.0334">+1 image</button>
+          <button type="button" data-pas="-0.0333">−1 image</button>
+          <button type="button" data-pas="0.0333">+1 image</button>
           <button type="button" data-pas="1">+1 s</button>
         </div>
       </div>
 
       <fieldset class="choix">
-        <legend>Durée</legend>
-        <label><input type="radio" name="duree" value="1.5"><span>1,5 s</span></label>
-        <label><input type="radio" name="duree" value="2"><span>2 s</span></label>
-        <label><input type="radio" name="duree" value="3" checked><span>3 s</span></label>
-      </fieldset>
-
-      <fieldset class="choix">
         <legend>Format</legend>
-        <label><input type="radio" name="format" value="ecran" checked><span>Mon écran</span></label>
+        <label><input type="radio" name="format" value="original" checked><span>Original</span></label>
+        <label><input type="radio" name="format" value="ecran"><span>Mon écran</span></label>
         <label><input type="radio" name="format" value="9:16"><span>9:16</span></label>
-        <label><input type="radio" name="format" value="original"><span>Original</span></label>
       </fieldset>
 
       <div class="champ" id="champCadrage">
@@ -58,13 +56,7 @@
         <input id="cadrage" type="range" min="0" max="100" step="0.5" value="50">
       </div>
 
-      <div class="champ">
-        <label for="fixe">Image fixe</label><output id="fixeTexte" for="fixe"></output>
-        <input id="fixe" type="range" min="0.5" step="0.0333" value="1.5">
-        <p class="aide">C’est la photo visible quand l’animation ne joue pas.</p>
-      </div>
-
-      <button id="creer" class="principal">Créer la Live Photo</button>
+      <button id="creer" class="principal">Créer l’extrait</button>
       <label class="autre" for="fichier">Changer de vidéo</label>
     </form>
 
@@ -76,16 +68,11 @@
     <p id="erreur" role="alert" hidden></p>
 
     <div id="resultat" hidden tabindex="-1">
-      <h2>Ta Live Photo est prête</h2>
+      <h2>Ton extrait est prêt</h2>
       <p id="resume"></p>
-      <a id="telecharger" class="principal">Télécharger</a>
-      <button id="partager" type="button" class="second" hidden>Partager vers Fichiers</button>
-      <ol>
-        <li>Ouvre le fichier <b>.zip</b> dans l’app Fichiers (dossier Téléchargements). Un second fichier apparaît à côté.</li>
-        <li>Touche ce second fichier, touche son nom en haut, puis <b>Enregistrer dans Photos</b>.</li>
-        <li>Dans Photos, maintiens le doigt sur l’image pour la voir bouger.</li>
-      </ol>
-      <p class="aide">En fond d’écran verrouillé, elle restera sans doute fixe. iOS semble réserver l’animation aux photos prises avec un iPhone.</p>
+      <button id="partager" type="button" class="principal">Envoyer au raccourci</button>
+      <a id="telecharger" class="second">Télécharger</a>
+      <p class="aide">Dans la feuille de partage, touche <b>Vid to LivePhoto</b>. La Live Photo arrive dans Photos.</p>
     </div>
   </section>
 </main>
